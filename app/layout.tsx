@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "stoxnow — Financial data for developers",
-  description: "Python client for financial market data. Valuation metrics, revenue growth, and market cap time-series for 700+ tickers.",
+  title: "Stoxnow — Market intelligence for tech equities",
+  description: "See whether a tech stock is stretched for what it’s growing. Valuation against peers, ten-year history and a scored community, for 700+ listed tech companies.",
 };
 
 export default function RootLayout({
@@ -12,8 +12,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full">
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en">
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+        />
+      </head>
+      <body>{children}</body>
     </html>
   );
 }

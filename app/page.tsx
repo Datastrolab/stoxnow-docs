@@ -1,111 +1,244 @@
+import BetaForm from './BetaForm';
+
+// stoxnow.com landing: what Stoxnow does in a few scrolls, and the beta
+// enrolment form (BetaForm → app.stoxnow.com/api/beta/enroll). Every chart is
+// an illustration: no market data on this public page until the data licence
+// allows it.
+
+const MATRIX = [
+  ['#141416', '#18181b', '#1e1e22', '#26262b', '#303036'],
+  ['#18181b', '#1e1e22', '#26262b', '#303036', '#3c3c43'],
+  ['#1e1e22', '#26262b', '#303036', '#3c3c43', '#4a4a52'],
+  ['#26262b', '#303036', '#3c3c43', '#4a4a52', '#5c5c66'],
+  ['#303036', '#3c3c43', '#4a4a52', '#5c5c66', '#72727d'],
+];
+
+const RANKING = [
+  { w: '92%', c: 'var(--purple)' },
+  { w: '74%', c: 'var(--paper)' },
+  { w: '61%', c: 'var(--dim)' },
+  { w: '47%', c: '#4a4a52' },
+];
+
+function Rows({ items }: { items: [string, string][] }) {
+  return (
+    <div className="rows">
+      {items.map(([t, d]) => (
+        <div key={t} className="row">
+          <p className="row-t">{t}</p>
+          <p className="row-d">{d}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col" style={{ background: 'var(--background)', color: 'var(--foreground)' }}>
+    <div style={{ minHeight: '100vh' }}>
 
-      {/* Nav */}
-      <nav style={{ borderBottom: '1px solid var(--border)' }} className="px-6 py-4 flex items-center justify-between">
-        <span className="font-bold text-lg tracking-tight" style={{ color: 'var(--purple-light)' }}>stoxnow</span>
-        <div className="flex items-center gap-8 text-sm" style={{ color: 'var(--muted)' }}>
-          <a href="/docs" className="hover:text-white transition-colors">Docs</a>
-          <a href="/blog" className="hover:text-white transition-colors">Blog</a>
-          <a href="https://github.com/Datastrolab/stoxnow" target="_blank" className="hover:text-white transition-colors">GitHub</a>
-          <a href="#" className="px-4 py-1.5 rounded text-white text-sm transition-colors"
-            style={{ background: 'var(--purple)' }}>
-            Get API key
-          </a>
+      {/* Top bar */}
+      <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--ink)', borderBottom: '1px solid var(--line)' }}>
+        <div className="wrap" style={{ minHeight: 72, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 32px' }}>
+          <a href="#top" style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 500, letterSpacing: 6, textDecoration: 'none' }}>STOXNOW</a>
+          <nav style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 32px' }}>
+            <a className="navlink" href="#platform">Platform</a>
+            <a className="navlink" href="#method">Method</a>
+            <a className="navlink" href="#beta">Beta</a>
+            <a className="navlink" href="https://app.stoxnow.com">Sign in</a>
+            <a className="btn btn-primary btn-sm" href="#beta">Enroll Beta Program</a>
+          </nav>
         </div>
-      </nav>
+      </header>
 
-      {/* Hero */}
-      <main className="flex-1 flex flex-col items-center justify-center px-6 py-24 text-center">
-        <div className="mb-3 text-xs font-mono px-3 py-1 rounded-full inline-block"
-          style={{ background: '#2e1f0a', color: '#fbbf24', border: '1px solid #6e4f1f' }}>
-          Work in progress
-        </div>
-
-        <div className="mb-4 text-sm font-mono px-3 py-1 rounded-full inline-block"
-          style={{ background: '#1a0a2e', color: 'var(--purple-light)', border: '1px solid #3b1f6e' }}>
-          pip install stoxnow
-        </div>
-
-        <h1 className="text-5xl font-bold tracking-tight mb-6 max-w-2xl leading-tight">
-          Stock market for{' '}
-          <span style={{ color: 'var(--purple-light)' }}>data scientists</span>
-        </h1>
-
-        <p className="text-lg mb-10 max-w-xl" style={{ color: 'var(--muted)' }}>
-          Clean, normalized financial market data via a simple Python API.
-          Valuation metrics, revenue growth, and market cap time-series for 700+ tickers.
-        </p>
-
-        {/* Code block */}
-        <div className="w-full max-w-xl text-left rounded-lg overflow-hidden mb-10"
-          style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
-          <div className="flex items-center gap-2 px-4 py-2.5" style={{ borderBottom: '1px solid var(--border)' }}>
-            <div className="w-3 h-3 rounded-full" style={{ background: '#ff5f57' }} />
-            <div className="w-3 h-3 rounded-full" style={{ background: '#febc2e' }} />
-            <div className="w-3 h-3 rounded-full" style={{ background: '#28c840' }} />
+      <main>
+        {/* Hero */}
+        <section id="top" className="wrap" style={{ paddingTop: 'clamp(80px, 12vw, 168px)', paddingBottom: 72 }}>
+          <p className="label" style={{ marginBottom: 32 }}>Market intelligence for tech equities</p>
+          <h1 style={{ margin: 0, maxWidth: 1040, fontSize: 'clamp(44px, 6.4vw, 92px)', fontWeight: 500, lineHeight: 1.02, letterSpacing: -2.5, color: 'var(--bright)' }}>
+            See whether a tech stock is stretched for what it’s growing.
+          </h1>
+          <p style={{ margin: '40px 0 0', maxWidth: 640, fontSize: 'clamp(17px, 1.5vw, 20px)', fontWeight: 300, lineHeight: 1.6, color: 'var(--soft)' }}>
+            Stoxnow measures 700+ listed tech companies against their peers, their own ten-year history and the calls of a scored community. One screen. One question answered.
+          </p>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 48 }}>
+            <a className="btn btn-primary" href="#beta">Enroll Beta Program</a>
+            <a className="btn btn-ghost" href="#platform">How it works</a>
           </div>
-          <pre className="px-5 py-4 text-sm leading-relaxed overflow-x-auto">
-            <code>
-              <span style={{ color: '#a78bfa' }}>import</span>
-              <span style={{ color: '#e5e5e5' }}> stoxnow{'\n\n'}</span>
-              <span style={{ color: '#555' }}># Connect{'\n'}</span>
-              <span style={{ color: '#e5e5e5' }}>client = stoxnow.</span>
-              <span style={{ color: '#a78bfa' }}>Client</span>
-              <span style={{ color: '#e5e5e5' }}>(api_key=</span>
-              <span style={{ color: '#86efac' }}>"sk-..."</span>
-              <span style={{ color: '#e5e5e5' }}>){'\n\n'}</span>
-              <span style={{ color: '#555' }}># Get valuation data as a DataFrame{'\n'}</span>
-              <span style={{ color: '#e5e5e5' }}>df = client.</span>
-              <span style={{ color: '#a78bfa' }}>vectors</span>
-              <span style={{ color: '#e5e5e5' }}>(industry=</span>
-              <span style={{ color: '#86efac' }}>"Software"</span>
-              <span style={{ color: '#e5e5e5' }}>, as_dataframe=</span>
-              <span style={{ color: '#f97316' }}>True</span>
-              <span style={{ color: '#e5e5e5' }}>){'\n'}</span>
-              <span style={{ color: '#e5e5e5' }}>df.sort_values(</span>
-              <span style={{ color: '#86efac' }}>"x_cur"</span>
-              <span style={{ color: '#e5e5e5' }}>).head(</span>
-              <span style={{ color: '#f97316' }}>10</span>
-              <span style={{ color: '#e5e5e5' }}>)</span>
-            </code>
-          </pre>
-        </div>
 
-        <div className="flex items-center gap-4">
-          <a href="/docs" className="px-6 py-2.5 rounded font-medium text-white transition-opacity hover:opacity-90"
-            style={{ background: 'var(--purple)' }}>
-            Read the docs
-          </a>
-          <a href="https://github.com/Datastrolab/stoxnow" target="_blank"
-            className="px-6 py-2.5 rounded font-medium transition-colors hover:text-white"
-            style={{ color: 'var(--muted)', border: '1px solid var(--border)' }}>
-            View on GitHub
-          </a>
-        </div>
+          <div style={{ marginTop: 'clamp(72px, 9vw, 120px)', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginBottom: 20 }}>
+              <p className="label-sm">Valuation tension · MC/GP against its 10-year trend</p>
+              <p className="label-sm">Illustration</p>
+            </div>
+            <svg viewBox="0 0 1200 280" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'clamp(180px, 22vw, 280px)' }}
+              role="img" aria-label="Illustration: a company’s valuation multiple moving around its ten-year trend band, rising well above the band at the right end, which reads as stretched.">
+              <path d="M0 210 L1200 120 L1200 60 L0 150 Z" fill="#141416" />
+              <path d="M0 180 L1200 90" stroke="#3a3a3f" strokeWidth="1" strokeDasharray="4 6" fill="none" />
+              <path d="M0 196 C80 170 140 214 220 184 C300 154 340 200 420 166 C500 132 540 176 620 150 C700 124 760 160 840 128 C920 96 980 92 1040 62 C1100 34 1150 30 1200 22" stroke="#ededed" strokeWidth="2" fill="none" vectorEffect="non-scaling-stroke" />
+              <circle cx="1194" cy="22" r="5" fill="#7c3aed" />
+            </svg>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginTop: 16 }}>
+              <p className="mono-sm" style={{ color: 'var(--dim)' }}>10 YEARS AGO</p>
+              <p className="mono-sm" style={{ color: 'var(--dim)' }}>BAND = TREND · LINE = MULTIPLE · DOT = TODAY</p>
+              <p className="mono-sm" style={{ color: 'var(--dim)' }}>TODAY</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 01 Read the market */}
+        <section id="platform" className="section">
+          <div className="wrap split">
+            <div>
+              <p className="label" style={{ marginBottom: 24 }}>01 — Read the market</p>
+              <h2 className="h2">The whole tech market, in three readings.</h2>
+              <Rows items={[
+                ['Valuation tension', 'Today’s market cap / gross profit against its own ten-year trend, for every industry and every ticker.'],
+                ['Index TTM growth', 'How fast the tech index’s gross profit is growing, and which companies drive it.'],
+                ['Volatility', 'How nervous the market is right now, at a glance.'],
+              ]} />
+            </div>
+            <div className="panel">
+              <p className="label-sm" style={{ marginBottom: 40 }}>Tension scale</p>
+              <div style={{ position: 'relative', height: 4, background: 'var(--line-2)' }} role="img"
+                aria-label="Tension scale from 0, low, through 50, on trend, to 100, stretched, with a marker near 86.">
+                <div style={{ position: 'absolute', left: 0, top: 0, width: '25%', height: 4, background: '#6e6e73' }} />
+                <div style={{ position: 'absolute', left: '75%', top: 0, width: '25%', height: 4, background: 'var(--paper)' }} />
+                <div style={{ position: 'absolute', left: 'calc(86% - 1px)', top: -14, width: 2, height: 32, background: 'var(--purple-light)' }} />
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 28 }}>
+                <p className="mono-sm">0<br />LOW</p>
+                <p className="mono-sm" style={{ textAlign: 'center' }}>50<br />ON TREND</p>
+                <p className="mono-sm" style={{ textAlign: 'right' }}>100<br />STRETCHED</p>
+              </div>
+              <p className="row-d" style={{ marginTop: 48 }}>Above 75, a company is priced unusually high for its own history. Under 25, unusually low.</p>
+            </div>
+          </div>
+        </section>
+
+        {/* 02 Judge one company */}
+        <section className="section">
+          <div className="wrap split">
+            <div className="panel">
+              <p className="label-sm" style={{ marginBottom: 32 }}>1Y price matrix · growth × multiple</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 4 }} role="img"
+                aria-label="Illustration: a five-by-five grid of price scenarios, darker at low growth and low multiple, lighter toward high growth and high multiple, with one scenario outlined.">
+                {MATRIX.flatMap((row, r) => row.map((bg, c) => (
+                  <div key={`${r}-${c}`} style={{ aspectRatio: '1', background: bg, boxShadow: r === 2 && c === 2 ? 'inset 0 0 0 2px var(--purple-light)' : undefined }} />
+                )))}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 20 }}>
+                <p className="mono-sm">GROWTH →</p>
+                <p className="mono-sm">MULTIPLE ↓</p>
+              </div>
+            </div>
+            <div>
+              <p className="label" style={{ marginBottom: 24 }}>02 — Judge one company</p>
+              <h2 className="h2">Verdicts, not fifty numbers.</h2>
+              <Rows items={[
+                ['Valuation and fair value', 'Is it priced high or low, and what would a fair price be?'],
+                ['Comp Score and radar', 'How it ranks against its own industry, and where it is strong or weak.'],
+                ['1Y price matrix', 'Pick a growth rate and a multiple; see where the price could land in a year.'],
+              ]} />
+            </div>
+          </div>
+        </section>
+
+        {/* 03 Make your call */}
+        <section className="section">
+          <div className="wrap split">
+            <div>
+              <p className="label" style={{ marginBottom: 24 }}>03 — Make your call</p>
+              <h2 className="h2">Your view, on the record.</h2>
+              <Rows items={[
+                ['Outlook and one-year target', 'Rate a company from 1 to 5 and set where you expect the price in a year.'],
+                ['Community and analysts', 'Side by side, never mixed. Users appear under display names only.'],
+                ['Scored against the Nasdaq-100', 'Every target is measured against QQQ, on a ranking where track record beats luck.'],
+              ]} />
+            </div>
+            <div className="panel">
+              <p className="label-sm" style={{ marginBottom: 24 }}>Your outlook</p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(5, minmax(0, 1fr))', gap: 4 }} role="img" aria-label="Outlook scale from 1, bearish, to 5, bullish, with 4 selected.">
+                {[1, 2, 3, 4, 5].map(n => (
+                  <p key={n} style={{
+                    margin: 0, padding: '14px 0', textAlign: 'center', fontFamily: 'var(--mono)', fontSize: 14,
+                    border: `1px solid ${n === 4 ? 'var(--paper)' : 'var(--line-2)'}`,
+                    background: n === 4 ? 'var(--paper)' : 'transparent',
+                    color: n === 4 ? 'var(--ink)' : 'var(--soft)', fontWeight: n === 4 ? 500 : 400,
+                  }}>{n}</p>
+                ))}
+              </div>
+              <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10 }}>
+                <p className="mono-sm" style={{ color: 'var(--dim)' }}>BEARISH</p>
+                <p className="mono-sm" style={{ color: 'var(--dim)' }}>BULLISH</p>
+              </div>
+              <p className="label-sm" style={{ margin: '40px 0 16px' }}>User ranking</p>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }} role="img" aria-label="Illustration: a ranking of four users, each with a bar showing their score, longest at the top.">
+                {RANKING.map((r, i) => (
+                  <div key={i} style={{ display: 'grid', gridTemplateColumns: '32px 1fr', gap: 12, alignItems: 'center' }}>
+                    <p className="mono-sm" style={{ fontSize: 13 }}>{String(i + 1).padStart(2, '0')}</p>
+                    <div style={{ height: 6, width: r.w, background: r.c }} />
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Method */}
+        <section id="method" className="section">
+          <div className="wrap" style={{ paddingBlock: 'clamp(96px, 12vw, 168px)' }}>
+            <p className="label" style={{ marginBottom: 32 }}>The method</p>
+            <p style={{ margin: 0, maxWidth: 1000, fontSize: 'clamp(36px, 4.6vw, 64px)', fontWeight: 400, lineHeight: 1.1, letterSpacing: -1.5, color: 'var(--bright)' }}>
+              Is this stock cheap for what it’s growing? Every part of Stoxnow answers a piece of that question.
+            </p>
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', marginTop: 'clamp(64px, 8vw, 112px)', borderTop: '1px solid var(--line)' }}>
+              {[['700+', 'listed tech companies'], ['10 years', 'of history behind every reading'], ['Nightly', 'data refresh']].map(([v, l]) => (
+                <div key={v} style={{ padding: '28px 32px 0 0' }}>
+                  <p style={{ margin: 0, fontSize: 'clamp(36px, 3.6vw, 48px)', fontWeight: 300, letterSpacing: -1, color: 'var(--bright)' }}>{v}</p>
+                  <p style={{ margin: '8px 0 0', fontSize: 15, color: 'var(--soft)' }}>{l}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Beta enrolment */}
+        <section id="beta" className="section" style={{ background: 'var(--ink-2)' }}>
+          <div className="wrap split" style={{ alignItems: 'start' }}>
+            <div>
+              <p className="label" style={{ marginBottom: 24, color: 'var(--purple-light)' }}>Private beta · limited places</p>
+              <h2 className="h2">Enroll in the beta program.</h2>
+              <p style={{ margin: '24px 0 0', maxWidth: 520, fontSize: 17, fontWeight: 300, lineHeight: 1.6, color: 'var(--soft)' }}>
+                We’re opening Stoxnow to a small group of people who follow tech stocks. Invitations go out in weekly waves.
+              </p>
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, marginTop: 48 }}>
+                {[
+                  ['You get', ['Free access during the beta', 'Founding-member pricing, for life', 'A direct say in the roadmap']],
+                  ['We ask', ['One call a week in the app', 'Bug reports when something breaks', 'One 15-minute conversation']],
+                ].map(([title, lines]) => (
+                  <div key={title as string}>
+                    <p className="label-sm" style={{ marginBottom: 16 }}>{title as string}</p>
+                    {(lines as string[]).map(l => (
+                      <p key={l} style={{ margin: '0 0 10px', fontSize: 15, lineHeight: 1.5, color: 'var(--paper)' }}>{l}</p>
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+            <BetaForm />
+          </div>
+        </section>
       </main>
 
-      {/* Features */}
-      <section className="px-6 py-20 max-w-4xl mx-auto w-full grid grid-cols-1 md:grid-cols-3 gap-6">
-        {[
-          { title: 'Valuation metrics', desc: 'MC/Revenue ratios current and historical. Spot cheap and expensive tickers at a glance.' },
-          { title: 'Revenue growth', desc: 'YoY revenue, EBITDA and net income growth across 700+ tickers, updated daily.' },
-          { title: 'Time-series data', desc: 'Full market cap history and quarterly TTM financials for every ticker in the universe.' },
-        ].map(({ title, desc }) => (
-          <div key={title} className="rounded-lg p-6" style={{ background: 'var(--surface)', border: '1px solid var(--border)' }}>
-            <h3 className="font-semibold mb-2" style={{ color: 'var(--purple-light)' }}>{title}</h3>
-            <p className="text-sm leading-relaxed" style={{ color: 'var(--muted)' }}>{desc}</p>
-          </div>
-        ))}
-      </section>
-
-      {/* Footer */}
-      <footer className="px-6 py-6 text-center text-xs" style={{ color: 'var(--muted)', borderTop: '1px solid var(--border)' }}>
-        © {new Date().getFullYear()} Datastrolab ·{' '}
-        <a href="https://github.com/Datastrolab/stoxnow" target="_blank" className="hover:text-white transition-colors">GitHub</a>
+      <footer className="section">
+        <div className="wrap" style={{ paddingBlock: '40px 56px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 }}>
+          <p style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 5, color: 'var(--soft)' }}>STOXNOW</p>
+          <p style={{ margin: 0, maxWidth: 620, fontSize: 13, lineHeight: 1.6, color: 'var(--dim)' }}>
+            Stoxnow describes companies; it doesn’t tell you what to buy or sell. Nothing on this site is investment advice. © {new Date().getFullYear()} Stoxnow
+          </p>
+        </div>
       </footer>
-
     </div>
   );
 }
