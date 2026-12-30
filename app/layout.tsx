@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Stoxnow — Market intelligence for tech equities",
+  title: "STOX|NOW — Data intelligence applied to stock market",
   description: "See whether a tech stock is stretched for what it’s growing. Valuation against peers, ten-year history and a scored community, for 700+ listed tech companies.",
 };
 

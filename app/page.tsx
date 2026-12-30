@@ -40,13 +40,18 @@ export default function Home() {
       {/* Top bar */}
       <header style={{ position: 'sticky', top: 0, zIndex: 10, background: 'var(--ink)', borderBottom: '1px solid var(--line)' }}>
         <div className="wrap" style={{ minHeight: 72, display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: '12px 32px' }}>
-          <a href="#top" style={{ fontFamily: 'var(--mono)', fontSize: 15, fontWeight: 500, letterSpacing: 6, textDecoration: 'none' }}>STOXNOW</a>
+          <a href="#top" aria-label="Stoxnow" style={{ display: 'block', lineHeight: 0 }}>
+            {/* eslint-disable-next-line @next/next/no-img-element -- static export, plain SVG */}
+            <img src="/stoxnow-logo-white.svg" alt="Stoxnow" style={{ display: 'block', height: 30, width: 'auto' }} />
+          </a>
           <nav style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 32px' }}>
             <a className="navlink" href="#platform">Platform</a>
             <a className="navlink" href="#method">Method</a>
             <a className="navlink" href="#beta">Beta</a>
-            <a className="navlink" href="https://app.stoxnow.com">Sign in</a>
-            <a className="btn btn-primary btn-sm" href="#beta">Enroll Beta Program</a>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
+              <a className="btn btn-ghost btn-sm" href="https://app.stoxnow.com">Log in</a>
+              <a className="btn btn-primary btn-sm" href="#beta">Enroll Beta Program</a>
+            </div>
           </nav>
         </div>
       </header>
@@ -54,12 +59,12 @@ export default function Home() {
       <main>
         {/* Hero */}
         <section id="top" className="wrap" style={{ paddingTop: 'clamp(80px, 12vw, 168px)', paddingBottom: 72 }}>
-          <p className="label" style={{ marginBottom: 32 }}>Market intelligence for tech equities</p>
+          <p className="label" style={{ marginBottom: 32 }}>Data intelligence applied to stock market</p>
           <h1 style={{ margin: 0, maxWidth: 1040, fontSize: 'clamp(44px, 6.4vw, 92px)', fontWeight: 500, lineHeight: 1.02, letterSpacing: -2.5, color: 'var(--bright)' }}>
             See whether a tech stock is stretched for what it’s growing.
           </h1>
           <p style={{ margin: '40px 0 0', maxWidth: 640, fontSize: 'clamp(17px, 1.5vw, 20px)', fontWeight: 300, lineHeight: 1.6, color: 'var(--soft)' }}>
-            Stoxnow measures 700+ listed tech companies against their peers, their own ten-year history and the calls of a scored community. One screen. One question answered.
+            STOX|NOW measures 700+ listed tech companies against their peers, their own ten-year history and the calls of a scored community. One screen. One question answered.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 48 }}>
             <a className="btn btn-primary" href="#beta">Enroll Beta Program</a>
@@ -68,7 +73,7 @@ export default function Home() {
 
           <div style={{ marginTop: 'clamp(72px, 9vw, 120px)', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginBottom: 20 }}>
-              <p className="label-sm">Valuation tension · MC/GP against its 10-year trend</p>
+              <p className="label-sm">Valuation tension · Gross profit multiple against its 10-year trend</p>
               <p className="label-sm">Illustration</p>
             </div>
             <svg viewBox="0 0 1200 280" preserveAspectRatio="none" style={{ display: 'block', width: '100%', height: 'clamp(180px, 22vw, 280px)' }}
@@ -190,7 +195,7 @@ export default function Home() {
           <div className="wrap" style={{ paddingBlock: 'clamp(96px, 12vw, 168px)' }}>
             <p className="label" style={{ marginBottom: 32 }}>The method</p>
             <p style={{ margin: 0, maxWidth: 1000, fontSize: 'clamp(36px, 4.6vw, 64px)', fontWeight: 400, lineHeight: 1.1, letterSpacing: -1.5, color: 'var(--bright)' }}>
-              Is this stock cheap for what it’s growing? Every part of Stoxnow answers a piece of that question.
+              Is this stock cheap for what it’s growing? Every part of STOX|NOW answers a piece of that question.
             </p>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 240px), 1fr))', marginTop: 'clamp(64px, 8vw, 112px)', borderTop: '1px solid var(--line)' }}>
               {[['700+', 'listed tech companies'], ['10 years', 'of history behind every reading'], ['Nightly', 'data refresh']].map(([v, l]) => (
@@ -210,7 +215,7 @@ export default function Home() {
               <p className="label" style={{ marginBottom: 24, color: 'var(--purple-light)' }}>Private beta · limited places</p>
               <h2 className="h2">Enroll in the beta program.</h2>
               <p style={{ margin: '24px 0 0', maxWidth: 520, fontSize: 17, fontWeight: 300, lineHeight: 1.6, color: 'var(--soft)' }}>
-                We’re opening Stoxnow to a small group of people who follow tech stocks. Invitations go out in weekly waves.
+                We’re opening STOX|NOW to a small group of people who follow tech stocks. Invitations go out in weekly waves.
               </p>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, marginTop: 48 }}>
                 {[
@@ -233,9 +238,9 @@ export default function Home() {
 
       <footer className="section">
         <div className="wrap" style={{ paddingBlock: '40px 56px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 24 }}>
-          <p style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 5, color: 'var(--soft)' }}>STOXNOW</p>
+          <p style={{ margin: 0, fontFamily: 'var(--mono)', fontSize: 13, letterSpacing: 5, color: 'var(--soft)' }}>STOX|NOW</p>
           <p style={{ margin: 0, maxWidth: 620, fontSize: 13, lineHeight: 1.6, color: 'var(--dim)' }}>
-            Stoxnow describes companies; it doesn’t tell you what to buy or sell. Nothing on this site is investment advice. © {new Date().getFullYear()} Stoxnow
+            STOX|NOW describes companies; it doesn’t tell you what to buy or sell. Nothing on this site is investment advice. © {new Date().getFullYear()} STOX|NOW
           </p>
         </div>
       </footer>
