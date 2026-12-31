@@ -46,7 +46,7 @@ export default function Home() {
             <img src="/stoxnow-logo-white.svg" alt="Stoxnow" style={{ display: 'block', height: 30, width: 'auto' }} />
           </a>
           <nav style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '8px 32px' }}>
-            <a className="navlink" href="#platform">Platform</a>
+            <a className="navlink" href="#terminal">Platform</a>
             <a className="navlink" href="#method">Method</a>
             <a className="navlink" href="#beta">Beta</a>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
@@ -72,7 +72,7 @@ export default function Home() {
             <a className="btn btn-ghost" href="#platform">How it works</a>
           </div>
 
-          <div style={{ marginTop: 'clamp(64px, 8vw, 104px)' }}>
+          <div id="terminal" style={{ marginTop: 'clamp(64px, 8vw, 104px)', scrollMarginTop: 96 }}>
             <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginBottom: 20 }}>
               <p className="label-sm">The terminal · Company view</p>
               <p className="label-sm">Illustration · values hidden</p>

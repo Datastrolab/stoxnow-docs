@@ -89,7 +89,7 @@ export default function BetaForm() {
           maxLength={120} value={jobTitle} onChange={e => setJobTitle(e.target.value)} />
       </div>
       <fieldset className="field choice-group">
-        <legend>Do you currently have a paid stock-market plan?</legend>
+        <legend>Do you currently have a paid stock-market tool?</legend>
         <div className="choices">
           {([[true, 'Yes'], [false, 'No']] as const).map(([v, label]) => (
             <label key={label} className={`choice${paidPlan === v ? ' choice--on' : ''}`}>
