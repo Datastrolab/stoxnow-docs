@@ -78,6 +78,14 @@ function Gauge({ cx, cy, r }: { cx: number; cy: number; r: number }) {
   );
 }
 
+// The page's three columns, numbered like the sections under the mockup.
+const TOP = 52;   // room above the frame for the zone labels
+const ZONES: [string, number, number, string][] = [
+  ['01 · MARKET', 4, 152, C.cyan],
+  ['02 · COMPANY LOOKUP', 160, 1214, C.purple],
+  ['03 · USER INPUT', 1222, 1396, C.yellow],
+];
+
 const KPIS: [string, string][] = [
   ['LAST PRICE', C.red],
   ['MC / TTM REV', C.yellow],
@@ -312,7 +320,7 @@ export default function TerminalMockup() {
   const poly = (k: 2 | 3 | 4) => RADAR.map((r, i) => pt(i, r[k]).join(',')).join(' ');
 
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'var(--sans)' }}
+    <svg viewBox={`0 ${-TOP} ${W} ${H + TOP}`} style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'var(--sans)' }}
       role="img" aria-label="Illustration of the STOX|NOW terminal's company page: market readings on the left, the company's key figures, price range, valuation chart and score radar in the centre, community price targets and activity on the right. Values are hidden.">
       <defs>
         <clipPath id="tm-clip"><rect width={W} height={H} rx={14} /></clipPath>
@@ -320,6 +328,9 @@ export default function TerminalMockup() {
 
       <g clipPath="url(#tm-clip)">
         <rect width={W} height={H} fill={C.frame} />
+        {ZONES.map(([name, x0, x1, c]) => (
+          <rect key={name} x={x0} y={44} width={x1 - x0} height={H - 48} rx={10} fill={c} opacity={0.045} />
+        ))}
 
         {/* Top bar */}
         <rect x={12} y={6} width={210} height={30} rx={15} fill={C.panel} stroke={C.line} />
@@ -543,8 +554,19 @@ export default function TerminalMockup() {
         <ScenarioMatrix x={695} y={776} />
         <IncomeStatement x={cx0} y={1086} />
         <BalanceSheet x={695} y={1086} />
+        {ZONES.map(([name, x0, x1, c]) => (
+          <rect key={name} x={x0} y={44} width={x1 - x0} height={H - 48} rx={10} fill="none" stroke={c} strokeWidth={1.5} strokeDasharray="6 5" opacity={0.6} />
+        ))}
       </g>
       <rect x={0.5} y={0.5} width={W - 1} height={H - 1} rx={14} fill="none" stroke={C.line} />
+
+      {/* Zone labels above the frame, each over a bracket spanning its column */}
+      {ZONES.map(([name, x0, x1, c]) => (
+        <g key={name}>
+          <text x={(x0 + x1) / 2} y={-24} fill={c} fontSize={13} fontWeight={500} letterSpacing={2} textAnchor="middle" style={MONO}>{name}</text>
+          <path d={`M${x0 + 2} -6 V-12 H${x1 - 2} V-6`} fill="none" stroke={c} strokeWidth={1.5} />
+        </g>
+      ))}
     </svg>
   );
 }
