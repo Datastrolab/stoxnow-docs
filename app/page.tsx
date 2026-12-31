@@ -59,7 +59,7 @@ export default function Home() {
 
       <main>
         {/* Hero */}
-        <section id="top" className="wrap" style={{ paddingTop: 'clamp(80px, 12vw, 168px)', paddingBottom: 72 }}>
+        <section id="top" className="wrap" style={{ paddingTop: 'clamp(24px, 3.6vw, 50px)', paddingBottom: 72 }}>
           <p className="label" style={{ marginBottom: 32 }}>Data intelligence applied to the stock market</p>
           <h1 style={{ margin: 0, maxWidth: 1160, fontSize: 'clamp(38px, 5.2vw, 76px)', fontWeight: 500, lineHeight: 1.05, letterSpacing: -2, color: 'var(--bright)' }}>
             Read the stock market like in a <span style={{ color: 'var(--red)' }}>pro terminal</span>, convert growth potential into investment opportunity.
