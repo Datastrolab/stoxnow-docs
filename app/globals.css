@@ -156,3 +156,26 @@ a { color: inherit; }
 
 /* Honeypot: off-screen for people, still in the form for bots. */
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* Terminal mockup hotspots (TerminalMockup.tsx) */
+.tm-hot { cursor: pointer; outline: none; }
+.tm-dim { animation: tm-fade 0.18s ease-out; }
+.tm-pop { transform-box: view-box; transform: scale(var(--s)); animation: tm-pop 0.18s ease-out; }
+.tm-tip {
+  position: absolute;
+  z-index: 2;
+  width: clamp(200px, 22vw, 280px);
+  padding: 14px 16px;
+  background: #0f0f11;
+  border: 1px solid;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  pointer-events: none;
+  animation: tm-fade 0.18s ease-out;
+}
+.tm-tip-title { margin: 0 0 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+.tm-tip-text { margin: 0; font-size: 14px; line-height: 1.55; color: var(--paper); }
+@keyframes tm-fade { from { opacity: 0; } }
+@keyframes tm-pop { from { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .tm-dim, .tm-pop, .tm-tip { animation: none; }
+}

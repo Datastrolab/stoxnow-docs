@@ -1,7 +1,14 @@
+'use client';
+
+import { useState, type ReactNode } from 'react';
+
 // The Stoxnow terminal's company page, redrawn as a wireframe for the landing
 // page: same layout, panels and colours as the app, but every value is a grey
 // bar and every chart line is invented. No market data on this public page
 // until the data licence allows it.
+//
+// Each panel is a hotspot (HOTSPOTS): hover, tap or Tab onto it and a copy
+// pops out above a dimmed page, with a short explanation beside it.
 
 const W = 1400;
 const H = 1400;
@@ -85,6 +92,69 @@ const ZONES: [string, number, number, string][] = [
   ['02 · COMPANY LOOKUP', 160, 1214, C.purple],
   ['03 · USER INPUT', 1222, 1396, C.yellow],
 ];
+
+type Zone = 0 | 1 | 2;   // index into ZONES
+type Hotspot = { zone: Zone; box: [number, number, number, number]; title: string; text: string };
+
+const HOTSPOTS: Record<string, Hotspot> = {
+  tension: { zone: 0, box: [6, 126, 138, 86], title: 'Valuation Tension',
+    text: 'How expensive the tech market is today compared with its own ten-year trend, on a 0–100 scale. Low means cheaper than usual, high means stretched.' },
+  gpgrowth: { zone: 0, box: [6, 220, 138, 94], title: 'Index TTM GP growth',
+    text: 'How fast the gross profit of the whole tech index grew over the last twelve months, and whether that growth is speeding up or slowing down.' },
+  volatility: { zone: 0, box: [6, 322, 138, 78], title: 'Market volatility',
+    text: 'How nervous the market is right now compared with normal: calm, elevated or stressed, at a glance.' },
+  updated: { zone: 0, box: [6, 408, 138, 80], title: 'Updated financials',
+    text: 'Companies that published new quarterly results today. Their figures are refreshed across the terminal as soon as they land.' },
+  sector: { zone: 0, box: [6, 498, 138, 262], title: 'Sector map',
+    text: 'Every industry of the sector, sized by market cap and coloured by today’s move, so you see what is driving the day.' },
+  header: { zone: 1, box: [185, 48, 1005, 122], title: 'Company lookup',
+    text: 'Search any of the 700+ tech companies, or step to the next one by market-cap rank. Sector, industry, market, size, country and what the business does sit right under the name.' },
+  kpis: { zone: 1, box: [185, 180, 1005, 84], title: 'Key figures',
+    text: 'The essentials in one row: price, revenue multiple, buybacks or dilution, EBITDA margin and trading volume, next to your own outlook and price target.' },
+  range: { zone: 1, box: [200, 280, 975, 66], title: 'Price range',
+    text: 'Where today’s price sits between the bear case, the one-year low, the bull case and the all-time high, and where the community’s price target lands.' },
+  chart: { zone: 1, box: [185, 362, 593, 398], title: 'Valuation history',
+    text: 'The company’s market cap / gross profit multiple over time, against its peers, so you see whether it is priced above or below its usual range.' },
+  score: { zone: 1, box: [793, 362, 395, 398], title: 'Score & big-move setup',
+    text: 'Valuation against fair value, a composite score, and a checklist of the conditions that often come before a big move. The radar compares the company with its peers on growth, margins, valuation and momentum.' },
+  constellation: { zone: 1, box: [185, 776, 495, 294], title: 'Constellation chart',
+    text: 'Every peer placed by growth (across) and valuation (up). Above the blue fair-value line, a company is priced for more than its growth; below it, there is room to re-rate. The yellow trail is the company’s path over two years.' },
+  matrix: { zone: 1, box: [695, 776, 495, 294], title: 'Scenario matrix',
+    text: 'A one-year price for every mix of growth scenario (rows) and valuation multiple (columns), from bear to bull. Green cells sit above today’s price, red cells below.' },
+  income: { zone: 1, box: [185, 1086, 495, 294], title: 'Income statement',
+    text: 'Eight quarters of revenue and net income, with gross and EBITDA margins on top, so growth and profitability read together.' },
+  balance: { zone: 1, box: [695, 1086, 495, 294], title: 'Balance sheet & cash flow',
+    text: 'Cash, debt and cash flow quarter by quarter, and how many years it would take to pay the debt off.' },
+  ranking: { zone: 2, box: [1228, 126, 160, 120], title: 'My ranking',
+    text: 'Your price targets are scored against the Nasdaq-100 (QQQ) once they resolve. The better your calls, the higher you rank.' },
+  outlook: { zone: 2, box: [1228, 254, 160, 98], title: 'Users’ outlook',
+    text: 'What the community thinks of the company, from bearish to bullish, averaged across users.' },
+  usertarget: { zone: 2, box: [1228, 360, 160, 88], title: 'Users’ price target',
+    text: 'The community’s average one-year price target, and how far it sits from today’s price.' },
+  analysts: { zone: 2, box: [1228, 456, 160, 106], title: 'Analysts’ price target',
+    text: 'Wall Street analysts’ average one-year target and their range, side by side with the community’s.' },
+  activity: { zone: 2, box: [1228, 570, 160, 190], title: 'Activity',
+    text: 'The latest price-target changes from users and analysts, as they happen.' },
+};
+
+type HotOn = { enter: (id: string) => void; leave: (id: string) => void };
+
+// A panel that reacts to hover (mouse), tap (touch) and focus (keyboard).
+function Hot({ id, on, children }: { id: string; on: HotOn; children: ReactNode }) {
+  const [x, y, w, h] = HOTSPOTS[id].box;
+  return (
+    <g id={`tm-${id}`} className="tm-hot" tabIndex={0} role="button" aria-label={HOTSPOTS[id].title}
+      aria-describedby="tm-tip"
+      onPointerEnter={e => { if (e.pointerType === 'mouse') on.enter(id); }}
+      onPointerLeave={e => { if (e.pointerType === 'mouse') on.leave(id); }}
+      onClick={e => { e.stopPropagation(); on.enter(id); }}
+      onFocus={() => on.enter(id)}
+      onBlur={() => on.leave(id)}>
+      <rect x={x} y={y} width={w} height={h} fill="transparent" />
+      {children}
+    </g>
+  );
+}
 
 const KPIS: [string, string][] = [
   ['LAST PRICE', C.red],
@@ -300,6 +370,13 @@ function BalanceSheet({ x, y }: { x: number; y: number }) {
 }
 
 export default function TerminalMockup() {
+  const [active, setActive] = useState<string | null>(null);
+  const on: HotOn = {
+    enter: id => setActive(id),
+    leave: id => setActive(a => (a === id ? null : a)),
+  };
+  const hs = active ? HOTSPOTS[active] : null;
+
   // Centre column
   const cx0 = 185, cx1 = 1190;
   const kpiW = (cx1 - cx0 - 6 * 10) / 7;
@@ -320,8 +397,9 @@ export default function TerminalMockup() {
   const poly = (k: 2 | 3 | 4) => RADAR.map((r, i) => pt(i, r[k]).join(',')).join(' ');
 
   return (
+    <div style={{ position: 'relative' }} onClick={() => setActive(null)}>
     <svg viewBox={`0 ${-TOP} ${W} ${H + TOP}`} style={{ display: 'block', width: '100%', height: 'auto', fontFamily: 'var(--sans)' }}
-      role="img" aria-label="Illustration of the STOX|NOW terminal's company page: market readings on the left, the company's key figures, price range, valuation chart and score radar in the centre, community price targets and activity on the right. Values are hidden.">
+      role="group" aria-label="Illustration of the STOX|NOW terminal's company page: market readings on the left, the company's key figures, price range, valuation chart and score radar in the centre, community price targets and activity on the right. Values are hidden. Select a panel for a short explanation.">
       <defs>
         <clipPath id="tm-clip"><rect width={W} height={H} rx={14} /></clipPath>
       </defs>
@@ -352,11 +430,14 @@ export default function TerminalMockup() {
         <Label x={12} y={76}>« COLLAPSE</Label>
         <Label x={12} y={110} c={C.text} size={10}>MARKET DATA</Label>
 
+        <Hot id="tension" on={on}>
         <Panel x={6} y={126} w={138} h={86} />
         <Title x={75} y={146} anchor="middle">Valuation Tension</Title>
         <Gauge cx={75} cy={196} r={30} />
         <path d="M126 160 l-6 8 h4 v10 h4 v-10 h4 Z" fill={C.red} />
 
+        </Hot>
+        <Hot id="gpgrowth" on={on}>
         <Panel x={6} y={220} w={138} h={94} />
         <Title x={75} y={240} anchor="middle">Index TTM GP growth</Title>
         <rect x={52} y={250} width={46} height={20} rx={3} fill={C.green} opacity={0.85} />
@@ -364,17 +445,23 @@ export default function TerminalMockup() {
         <Bar x={50} y={296} w={50} />
         <path d="M126 254 l-6 8 h4 v10 h4 v-10 h4 Z" fill={C.green} />
 
+        </Hot>
+        <Hot id="volatility" on={on}>
         <Panel x={6} y={322} w={138} h={78} />
         <Title x={75} y={342} anchor="middle">Market volatility</Title>
         <rect x={52} y={352} width={46} height={20} rx={3} fill={C.orange} opacity={0.85} />
         <Bar x={50} y={382} w={50} c={C.orange} o={0.5} />
         <path d="M126 372 l-6 -8 h4 v-10 h4 v10 h4 Z" fill={C.green} />
 
+        </Hot>
+        <Hot id="updated" on={on}>
         <Panel x={6} y={408} w={138} h={80} />
         <Title x={14} y={426}>Updated Financials</Title>
         <Label x={14} y={440} size={8}>TODAY</Label>
         <rect x={14} y={448} width={122} height={32} rx={3} fill={C.cyan} opacity={0.9} />
 
+        </Hot>
+        <Hot id="sector" on={on}>
         <Panel x={6} y={498} w={138} h={262} stroke={C.red} />
         <Title x={14} y={518}>Sector</Title>
         <Label x={14} y={532} size={8}>MARKET CAP</Label>
@@ -384,7 +471,9 @@ export default function TerminalMockup() {
           <rect key={i} x={x} y={y} width={w} height={h} fill={i === 3 ? C.green : C.red} opacity={o * 0.7} />
         ))}
 
+        </Hot>
         {/* Centre: company header */}
+        <Hot id="header" on={on}>
         <Bar x={cx0} y={64} w={160} c={C.blue} o={0.6} />
         <rect x={466} y={50} width={425} height={36} rx={4} fill={C.frame} stroke="#4a4a52" />
         <Bar x={480} y={64} w={200} c={C.barHi} />
@@ -401,6 +490,8 @@ export default function TerminalMockup() {
         <Label x={cx0 + 14} y={153}>BUSINESS DESCRIPTION:</Label>
         <Bar x={cx0 + 162} y={145} w={640} />
 
+        </Hot>
+        <Hot id="kpis" on={on}>
         {/* KPI cards */}
         {KPIS.map(([label, c], i) => {
           const x = cx0 + i * (kpiW + 10), mid = x + kpiW / 2;
@@ -428,6 +519,8 @@ export default function TerminalMockup() {
           );
         })}
 
+        </Hot>
+        <Hot id="range" on={on}>
         {/* Price range */}
         <line x1={rx0} y1={ry} x2={rx1} y2={ry} stroke="#4a4a52" strokeWidth={1.5} />
         {RANGE.map(([f, label, c, above]) => {
@@ -444,6 +537,8 @@ export default function TerminalMockup() {
           );
         })}
 
+        </Hot>
+        <Hot id="chart" on={on}>
         {/* Valuation chart */}
         <Panel x={cx0} y={362} w={593} h={398} />
         <Bar x={207} y={384} w={150} h={12} c={C.barHi} />
@@ -468,6 +563,8 @@ export default function TerminalMockup() {
         <path d={path(green, chartX0, chartX1, 465, 670)} stroke={C.green} strokeWidth={1.3} fill="none" />
         <rect x={706} y={640} width={50} height={16} rx={3} fill={C.green} />
 
+        </Hot>
+        <Hot id="score" on={on}>
         {/* Score panel */}
         <Panel x={793} y={362} w={395} h={398} />
         {['CURRENT VALUATION', 'VS FAIR VALUE', 'COMP SCORE'].map((t, i) => {
@@ -502,11 +599,13 @@ export default function TerminalMockup() {
           );
         })}
 
+        </Hot>
         {/* Right column: user input */}
         <line x1={1218} y1={40} x2={1218} y2={H} stroke={C.line} />
         <Label x={1388} y={76} anchor="end">COLLAPSE »</Label>
         <Label x={1232} y={110} c={C.text} size={10}>USER INPUT</Label>
 
+        <Hot id="ranking" on={on}>
         <Panel x={1228} y={126} w={160} h={120} />
         <Title x={1238} y={146}>My Ranking</Title>
         <Label x={1238} y={160} size={8}>PRICE TARGETS VS QQQ</Label>
@@ -515,6 +614,8 @@ export default function TerminalMockup() {
         <Bar x={1238} y={210} w={80} h={6} />
         <Bar x={1238} y={226} w={130} h={6} c={C.red} o={0.4} />
 
+        </Hot>
+        <Hot id="outlook" on={on}>
         <Panel x={1228} y={254} w={160} h={98} />
         <Bar x={1238} y={268} w={36} h={8} c={C.barHi} />
         <Label x={1238} y={292} size={8}>USERS' OUTLOOK</Label>
@@ -522,12 +623,16 @@ export default function TerminalMockup() {
         <Bar x={1238} y={324} w={80} h={6} />
         <rect x={1238} y={338} width={140} height={4} rx={2} fill={C.green} opacity={0.8} />
 
+        </Hot>
+        <Hot id="usertarget" on={on}>
         <Panel x={1228} y={360} w={160} h={88} />
         <Label x={1238} y={380} size={8}>USERS' PRICE TARGET (1Y)</Label>
         <Bar x={1238} y={392} w={70} h={14} c={C.barHi} />
         <Bar x={1238} y={414} w={100} h={7} c={C.green} o={0.5} />
         <Bar x={1238} y={430} w={40} h={6} />
 
+        </Hot>
+        <Hot id="analysts" on={on}>
         <Panel x={1228} y={456} w={160} h={106} />
         <Label x={1238} y={476} size={8}>ANALYSTS' PRICE TARGET</Label>
         <Bar x={1238} y={488} w={74} h={14} c={C.barHi} />
@@ -535,6 +640,8 @@ export default function TerminalMockup() {
         <Bar x={1238} y={526} w={124} h={6} />
         <Bar x={1238} y={540} w={50} h={6} />
 
+        </Hot>
+        <Hot id="activity" on={on}>
         <Panel x={1228} y={570} w={160} h={190} />
         <Label x={1238} y={590} size={8}>ACTIVITY</Label>
         {[0, 1, 2].map(i => {
@@ -550,15 +657,35 @@ export default function TerminalMockup() {
           );
         })}
 
-        <Constellation x={cx0} y={776} />
-        <ScenarioMatrix x={695} y={776} />
-        <IncomeStatement x={cx0} y={1086} />
-        <BalanceSheet x={695} y={1086} />
+        </Hot>
+        <Hot id="constellation" on={on}><Constellation x={cx0} y={776} /></Hot>
+        <Hot id="matrix" on={on}><ScenarioMatrix x={695} y={776} /></Hot>
+        <Hot id="income" on={on}><IncomeStatement x={cx0} y={1086} /></Hot>
+        <Hot id="balance" on={on}><BalanceSheet x={695} y={1086} /></Hot>
         {ZONES.map(([name, x0, x1, c]) => (
           <rect key={name} x={x0} y={44} width={x1 - x0} height={H - 48} rx={10} fill="none" stroke={c} strokeWidth={1.5} strokeDasharray="6 5" opacity={0.6} />
         ))}
       </g>
       <rect x={0.5} y={0.5} width={W - 1} height={H - 1} rx={14} fill="none" stroke={C.line} />
+
+      {/* Active panel: dim everything, then redraw that panel (a <use> copy) enlarged on top */}
+      {hs && active && (() => {
+        const [x, y, w, h] = hs.box;
+        const c = ZONES[hs.zone][3];
+        const scale = w > 400 ? 1.03 : w > 200 ? 1.06 : 1.12;
+        // Side columns grow inward, so the copy isn't cut by the frame edge.
+        const ox = hs.zone === 0 ? x - 6 : hs.zone === 2 ? x + w + 6 : x + w / 2;
+        return (
+          <g pointerEvents="none">
+            <rect className="tm-dim" x={0} y={-TOP} width={W} height={H + TOP} fill="#000" opacity={0.55} />
+            <g key={active} className="tm-pop" style={{ transformOrigin: `${ox}px ${y + h / 2}px`, ['--s' as string]: scale, filter: `drop-shadow(0 0 14px ${c}66)` }}>
+              <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx={12} fill={C.frame} />
+              <use href={`#tm-${active}`} />
+              <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx={12} fill="none" stroke={c} strokeWidth={1.5} />
+            </g>
+          </g>
+        );
+      })()}
 
       {/* Zone labels above the frame, each over a bracket spanning its column */}
       {ZONES.map(([name, x0, x1, c]) => (
@@ -568,5 +695,29 @@ export default function TerminalMockup() {
         </g>
       ))}
     </svg>
+    <Tip id={active} />
+    </div>
   );
 }
+
+// The explanation box, in HTML so the text wraps: beside the panel (right, or
+// left near the right edge), or under it for the full-width rows.
+function Tip({ id }: { id: string | null }) {
+  if (!id) return <div id="tm-tip" hidden />;
+  const { box: [x, y, w, h], zone, title, text } = HOTSPOTS[id];
+  const c = ZONES[zone][3];
+  const pctX = (v: number) => `${(v / W) * 100}%`;
+  const pctY = (v: number) => `${((v + TOP) / (H + TOP)) * 100}%`;
+  const pos: React.CSSProperties =
+    w > 900 ? { left: pctX(x + 40), top: pctY(y + h + 14) }
+    : x + w < 900 ? { left: pctX(x + w + 16) }
+    : { right: pctX(W - x + 16) };
+  if (w <= 900) Object.assign(pos, y > 900 ? { bottom: `${((H - y - h) / (H + TOP)) * 100}%` } : { top: pctY(y) });
+  return (
+    <div id="tm-tip" role="tooltip" key={id} className="tm-tip" style={{ ...pos, borderColor: c }}>
+      <p className="tm-tip-title" style={{ color: c }}>{title}</p>
+      <p className="tm-tip-text">{text}</p>
+    </div>
+  );
+}
+
