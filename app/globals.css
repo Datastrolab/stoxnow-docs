@@ -13,6 +13,7 @@
   --dim: #8c8c8c;
   --purple: #7c3aed;
   --purple-light: #a78bfa;
+  --red: #d65745;       /* the product tour's "pro terminal" red */
   --sans: 'Inter', Arial, sans-serif;
   --mono: 'JetBrains Mono', 'Courier New', monospace;
 }
@@ -86,6 +87,8 @@ a { color: inherit; }
 .btn-primary { background: var(--purple); color: #fff; }
 .btn-primary:hover { background: #6d28d9; }
 .btn-primary:disabled { opacity: 0.5; cursor: default; }
+.btn-green { background: #15803d; color: #fff; }
+.btn-green:hover { background: #166534; }
 .btn-ghost { border-color: var(--line-3); color: var(--paper); font-weight: 400; }
 .btn-ghost:hover { border-color: var(--soft); }
 .btn-sm { min-height: 44px; padding: 0 20px; font-size: 14px; }
@@ -125,6 +128,31 @@ a { color: inherit; }
   outline: none;
 }
 .input:focus { border-color: var(--purple-light); }
+
+/* Yes/No and portfolio choices: radio buttons drawn as toggle boxes. */
+.choice-group { margin: 0; padding: 0; border: 0; min-width: 0; }
+.choice-group legend { padding: 0; margin-bottom: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: 2px; line-height: 1.6; color: var(--soft); text-transform: uppercase; }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choice {
+  position: relative;
+  flex: 1 1 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  min-width: max-content;
+  padding: 0 16px;
+  background: var(--ink-2);
+  border: 1px solid var(--line-3);
+  color: var(--paper);
+  font-size: 15px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.choice:hover { border-color: var(--soft); }
+.choice input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
+.choice:has(input:focus-visible) { outline: 2px solid var(--purple-light); outline-offset: 2px; }
+.choice--on, .choice--on:hover { border-color: var(--purple); background: rgba(124, 58, 237, 0.16); color: #fff; }
 
 /* Honeypot: off-screen for people, still in the form for bots. */
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }

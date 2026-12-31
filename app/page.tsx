@@ -49,7 +49,7 @@ export default function Home() {
             <a className="navlink" href="#method">Method</a>
             <a className="navlink" href="#beta">Beta</a>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <a className="btn btn-ghost btn-sm" href="https://app.stoxnow.com">Log in</a>
+              <a className="btn btn-green btn-sm" href="https://app.stoxnow.com">Log in</a>
               <a className="btn btn-primary btn-sm" href="#beta">Enroll Beta Program</a>
             </div>
           </nav>
@@ -59,12 +59,12 @@ export default function Home() {
       <main>
         {/* Hero */}
         <section id="top" className="wrap" style={{ paddingTop: 'clamp(80px, 12vw, 168px)', paddingBottom: 72 }}>
-          <p className="label" style={{ marginBottom: 32 }}>Data intelligence applied to stock market</p>
-          <h1 style={{ margin: 0, maxWidth: 1040, fontSize: 'clamp(44px, 6.4vw, 92px)', fontWeight: 500, lineHeight: 1.02, letterSpacing: -2.5, color: 'var(--bright)' }}>
-            See whether a tech stock is stretched for what it’s growing.
+          <p className="label" style={{ marginBottom: 32 }}>Data intelligence applied to the stock market</p>
+          <h1 style={{ margin: 0, maxWidth: 1160, fontSize: 'clamp(38px, 5.2vw, 76px)', fontWeight: 500, lineHeight: 1.05, letterSpacing: -2, color: 'var(--bright)' }}>
+            Read the stock market like in a <span style={{ color: 'var(--red)' }}>pro terminal</span>, convert growth potential into investment opportunity.
           </h1>
           <p style={{ margin: '40px 0 0', maxWidth: 640, fontSize: 'clamp(17px, 1.5vw, 20px)', fontWeight: 300, lineHeight: 1.6, color: 'var(--soft)' }}>
-            STOX|NOW measures 700+ listed tech companies against their peers, their own ten-year history and the calls of a scored community. One screen. One question answered.
+            STOX|NOW measures 700+ listed tech companies against their peers, their own ten-year history and the calls of a scored community. All this on a single user-friendly page.
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 48 }}>
             <a className="btn btn-primary" href="#beta">Enroll Beta Program</a>
@@ -220,7 +220,7 @@ export default function Home() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 32, marginTop: 48 }}>
                 {[
                   ['You get', ['Free access during the beta', 'Founding-member pricing, for life', 'A direct say in the roadmap']],
-                  ['We ask', ['One call a week in the app', 'Bug reports when something breaks', 'One 15-minute conversation']],
+                  ['Your time', ['Two 20-minute conversations: when you enroll and when the testing phase ends']],
                 ].map(([title, lines]) => (
                   <div key={title as string}>
                     <p className="label-sm" style={{ marginBottom: 16 }}>{title as string}</p>

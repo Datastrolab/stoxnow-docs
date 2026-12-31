@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "STOX|NOW — Data intelligence applied to stock market",
-  description: "See whether a tech stock is stretched for what it’s growing. Valuation against peers, ten-year history and a scored community, for 700+ listed tech companies.",
+  title: "STOX|NOW — Data intelligence applied to the stock market",
+  description: "Read the stock market like in a pro terminal, convert growth potential into investment opportunity. Valuation against peers, ten-year history and a scored community, for 700+ listed tech companies.",
 };
 
 export default function RootLayout({
