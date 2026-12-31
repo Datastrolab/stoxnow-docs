@@ -87,8 +87,8 @@ a { color: inherit; }
 .btn-primary { background: var(--purple); color: #fff; }
 .btn-primary:hover { background: #6d28d9; }
 .btn-primary:disabled { opacity: 0.5; cursor: default; }
-.btn-green { background: #15803d; color: #fff; }
-.btn-green:hover { background: #166534; }
+.btn-yellow { background: #f5c842; color: var(--ink); }
+.btn-yellow:hover { background: #e0b22e; }
 .btn-ghost { border-color: var(--line-3); color: var(--paper); font-weight: 400; }
 .btn-ghost:hover { border-color: var(--soft); }
 .btn-sm { min-height: 44px; padding: 0 20px; font-size: 14px; }

@@ -1,4 +1,5 @@
 import BetaForm from './BetaForm';
+import TerminalMockup from './TerminalMockup';
 
 // stoxnow.com landing: what Stoxnow does in a few scrolls, and the beta
 // enrolment form (BetaForm → app.stoxnow.com/api/beta/enroll). Every chart is
@@ -49,7 +50,7 @@ export default function Home() {
             <a className="navlink" href="#method">Method</a>
             <a className="navlink" href="#beta">Beta</a>
             <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-              <a className="btn btn-green btn-sm" href="https://app.stoxnow.com">Log in</a>
+              <a className="btn btn-yellow btn-sm" href="https://app.stoxnow.com">Log in</a>
               <a className="btn btn-primary btn-sm" href="#beta">Enroll Beta Program</a>
             </div>
           </nav>
@@ -69,6 +70,19 @@ export default function Home() {
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 16, marginTop: 48 }}>
             <a className="btn btn-primary" href="#beta">Enroll Beta Program</a>
             <a className="btn btn-ghost" href="#platform">How it works</a>
+          </div>
+
+          <div style={{ marginTop: 'clamp(64px, 8vw, 104px)' }}>
+            <div style={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', gap: 8, marginBottom: 20 }}>
+              <p className="label-sm">The terminal · Company view</p>
+              <p className="label-sm">Illustration · values hidden</p>
+            </div>
+            {/* Wider than a phone screen on purpose: scrolls sideways there, stays legible. */}
+            <div style={{ overflowX: 'auto' }}>
+              <div style={{ minWidth: 720 }}>
+                <TerminalMockup />
+              </div>
+            </div>
           </div>
 
           <div style={{ marginTop: 'clamp(72px, 9vw, 120px)', borderTop: '1px solid var(--line)', paddingTop: 24 }}>
